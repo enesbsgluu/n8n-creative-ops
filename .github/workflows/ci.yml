@@ -94,7 +94,7 @@ jobs:
       - uses: enesbsgluu/kalkan@4e54fa5d04f794b9bffdfe35aca19b1c9e9338c9 # v0.2.0
         with:
           fail-on: high
-      - uses: github/codeql-action/upload-sarif@74c1aea9df7c0f02e9b7bfe4a8935abf2e5e3aa6 # v3
+      - uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         # code scanning uploads need a public repository (or GitHub Advanced Security on a private one)
         if: always() && !github.event.repository.private
         with:
