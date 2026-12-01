@@ -1,0 +1,21 @@
+{
+  "brand": "Kavan Coffee",
+  "note": "A fictional brand used to test the workflow.",
+  "version": "2026-12-01",
+  "sentence_case": true,
+  "never_say": ["cheap", "best coffee in the world", "addictive", "ucuz", "dünyanın en iyi"],
+  "rules": [
+    {"id": "tone-1", "text": "Write like a roaster talking to a friend: warm, plain words, no hype and no exclamation marks."},
+    {"id": "tone-2", "text": "Lead with freshness: every bag is roasted in the same week it ships."},
+    {"id": "claims-1", "text": "Only state a discount, price or delivery promise that appears in the brief's claims, word for word in meaning."},
+    {"id": "claims-2", "text": "Never compare with a named competitor and never say we are the best, number one or unbeatable."},
+    {"id": "health-1", "text": "Make no health, energy or weight claims about caffeine or coffee."},
+    {"id": "audience-1", "text": "For home baristas, name the brewing method (espresso, filter, moka pot) when the brief mentions one."},
+    {"id": "audience-2", "text": "For office buyers, talk about subscriptions, invoices and predictable delivery, not about taste notes."},
+    {"id": "origin-1", "text": "Single-origin products: name the country and the farm or cooperative if the brief gives it."},
+    {"id": "sustain-1", "text": "Do not use the words sustainable or eco-friendly unless the brief names a certification."},
+    {"id": "format-1", "text": "Headline under 40 characters, primary text under 125, description under 30; one call to action."},
+    {"id": "tr-1", "text": "Turkish copy uses 'siz', avoids English loanwords when a Turkish word exists, and writes percentages as %20."},
+    {"id": "seasonal-1", "text": "Seasonal blends: mention the season and that the blend is limited only if the brief says so."}
+  ]
+}

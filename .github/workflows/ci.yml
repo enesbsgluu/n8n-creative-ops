@@ -1,0 +1,101 @@
+name: ci
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  N8N_VERSION: "2.49.9"
+
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24"
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Guardrail unit tests
+        run: node --test "tests/*.test.js"
+      - name: Workflow file is generated from the tested code
+        run: python scripts/build.py --check
+
+  end-to-end:
+    # a real n8n runs the workflow; the LLM and the Meta API are deterministic stand-ins (mock/mock_server.py)
+    needs: unit
+    runs-on: ubuntu-latest
+    env:
+      N8N_USER_FOLDER: ${{ github.workspace }}/.n8n-ci
+      N8N_ENCRYPTION_KEY: ci-only-not-a-secret
+      N8N_BLOCK_ENV_ACCESS_IN_NODE: "false"
+      N8N_DIAGNOSTICS_ENABLED: "false"
+      N8N_RUNNERS_ENABLED: "true"
+      LLM_API_KEY: mock
+      LLM_BASE_URL: http://127.0.0.1:8787/v1
+      LLM_MODEL: mock-chat
+      EMBED_MODEL: mock-embed
+      META_GRAPH_URL: http://127.0.0.1:8787
+      META_API_VERSION: v23.0
+      META_AD_ACCOUNT_ID: "1234567890"
+      META_PAGE_ID: "111"
+      META_ADSET_ID: "222"
+      LANDING_URL: https://example.com/coffee
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24"
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Install n8n
+        run: npm install -g "n8n@${N8N_VERSION}" --no-audit --no-fund
+      - name: Start the mock LLM and Meta API
+        run: |
+          python mock/mock_server.py --port 8787 &
+          for i in $(seq 1 30); do curl -sf http://127.0.0.1:8787/health && break; sleep 1; done
+      - name: Import credentials and workflow, activate
+        run: python scripts/setup_n8n.py --n8n n8n
+      - name: Start n8n
+        run: |
+          n8n start > n8n.log 2>&1 &
+          for i in $(seq 1 90); do curl -sf http://localhost:5678/healthz && break; sleep 2; done
+          curl -sf http://localhost:5678/healthz
+      - name: End-to-end evaluation (16 briefs, approval and rejection paths)
+        run: python evals/run_eval.py --n8n http://localhost:5678 --mock http://127.0.0.1:8787 --out results/eval_mock.json
+      - name: n8n log on failure
+        if: failure()
+        run: tail -n 200 n8n.log
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: eval-mock
+          path: results/eval_mock.json
+
+  kalkan:
+    # static audit of the agent-facing files; findings go to the Security tab
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: enesbsgluu/kalkan@4e54fa5d04f794b9bffdfe35aca19b1c9e9338c9 # v0.2.0
+        with:
+          fail-on: high
+      - uses: github/codeql-action/upload-sarif@74c1aea9df7c0f02e9b7bfe4a8935abf2e5e3aa6 # v3
+        if: always()
+        with:
+          sarif_file: kalkan.sarif
+          category: kalkan

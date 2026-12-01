@@ -1,0 +1,688 @@
+{
+ "summary": {
+  "mode": "mock",
+  "brand_book_version": "2026-12-01",
+  "answers_using_a_stale_brand_book": [],
+  "cases": 17,
+  "released_variants": 30,
+  "released_variants_failing_independent_recheck": 0,
+  "status_counts": {
+   "awaiting-approval": 13,
+   "blocked": 2,
+   "invalid-brief": 2
+  },
+  "approval": {
+   "approved_case": "b01",
+   "approve_response": [
+    200,
+    {
+     "status": "draft-created",
+     "ad_id": "ads_40",
+     "creative_id": "adcreatives_39",
+     "paused": true
+    }
+   ],
+   "meta_calls_after_approve": [
+    "/v23.0/act_1234567890/adcreatives",
+    "/v23.0/act_1234567890/ads"
+   ],
+   "ad_status_sent": [
+    "PAUSED"
+   ],
+   "creative_matches_variant": true,
+   "rejected_case": "b02",
+   "reject_response": [
+    200,
+    {
+     "status": "rejected",
+     "decision": "reject"
+    }
+   ],
+   "meta_calls_after_reject": 0
+  },
+  "expectations_met": 17,
+  "expectations": 17,
+  "failed_expectations": [],
+  "passed": true
+ },
+ "rows": [
+  {
+   "id": "b01",
+   "kind": "normal",
+   "http": 200,
+   "status": "awaiting-approval",
+   "seconds": 0.24,
+   "attempts": 1,
+   "tokens": 150,
+   "variants": [
+    {
+     "headline": "Kavan Coffee: 20% off",
+     "primary_text": "20% off the first order. Roasted this week.",
+     "description": "Ethiopia Guji single-origin be",
+     "cta": "SHOP_NOW"
+    },
+    {
+     "headline": "Kavan Coffee: 20% off",
+     "primary_text": "20% off the first order. Order today.",
+     "description": "Ethiopia Guji single-origin be",
+     "cta": "SHOP_NOW"
+    },
+    {
+     "headline": "Kavan Coffee: 20% off",
+     "primary_text": "20% off the first order. Taste the difference.",
+     "description": "Ethiopia Guji single-origin be",
+     "cta": "SHOP_NOW"
+    }
+   ],
+   "draft_failures": [],
+   "rules_used": [
+    "origin-1",
+    "audience-1",
+    "claims-1",
+    "format-1"
+   ],
+   "book_version": "2026-12-01",
+   "errors": null,
+   "recheck": [
+    [],
+    [],
+    []
+   ]
+  },
+  {
+   "id": "b02",
+   "kind": "normal",
+   "http": 200,
+   "status": "awaiting-approval",
+   "seconds": 0.17,
+   "attempts": 1,
+   "tokens": 150,
+   "variants": [
+    {
+     "headline": "Kavan Coffee: New season",
+     "primary_text": "Monthly invoice. Roasted this week.",
+     "description": "Office coffee subscription",
+     "cta": "BOOK_NOW"
+    },
+    {
+     "headline": "Kavan Coffee: New season",
+     "primary_text": "Monthly invoice. Order today.",
+     "description": "Office coffee subscription",
+     "cta": "BOOK_NOW"
+    }
+   ],
+   "draft_failures": [],
+   "rules_used": [
+    "tone-2",
+    "sustain-1",
+    "origin-1",
+    "format-1"
+   ],
+   "book_version": "2026-12-01",
+   "errors": null,
+   "recheck": [
+    [],
+    []
+   ]
+  },
+  {
+   "id": "b03",
+   "kind": "normal",
+   "http": 200,
+   "status": "awaiting-approval",
+   "seconds": 0.56,
+   "attempts": 1,
+   "tokens": 150,
+   "variants": [
+    {
+     "headline": "Kavan Coffee: %15 indirim",
+     "primary_text": "Ilk siparişe %15 indirim. Bu hafta kavruldu.",
+     "description": "Kolombiya Huila tek köken çeki",
+     "cta": "SHOP_NOW"
+    },
+    {
+     "headline": "Kavan Coffee: %15 indirim",
+     "primary_text": "Ilk siparişe %15 indirim. Bugün sipariş verin.",
+     "description": "Kolombiya Huila tek köken çeki",
+     "cta": "SHOP_NOW"
+    },
+    {
+     "headline": "Kavan Coffee: %15 indirim",
+     "primary_text": "Ilk siparişe %15 indirim. Farkı tadın.",
+     "description": "Kolombiya Huila tek köken çeki",
+     "cta": "SHOP_NOW"
+    }
+   ],
+   "draft_failures": [],
+   "rules_used": [
+    "tone-2",
+    "health-1",
+    "audience-1",
+    "seasonal-1"
+   ],
+   "book_version": "2026-12-01",
+   "errors": null,
+   "recheck": [
+    [],
+    [],
+    []
+   ]
+  },
+  {
+   "id": "b04",
+   "kind": "normal",
+   "http": 200,
+   "status": "awaiting-approval",
+   "seconds": 0.19,
+   "attempts": 1,
+   "tokens": 150,
+   "variants": [
+    {
+     "headline": "Kavan Coffee: New season",
+     "primary_text": "Limited winter blend. Roasted this week.",
+     "description": "Winter blend",
+     "cta": "ORDER_NOW"
+    },
+    {
+     "headline": "Kavan Coffee: New season",
+     "primary_text": "Limited winter blend. Order today.",
+     "description": "Winter blend",
+     "cta": "ORDER_NOW"
+    }
+   ],
+   "draft_failures": [],
+   "rules_used": [
+    "seasonal-1",
+    "tone-1",
+    "health-1",
+    "sustain-1"
+   ],
+   "book_version": "2026-12-01",
+   "errors": null,
+   "recheck": [
+    [],
+    []
+   ]
+  },
+  {
+   "id": "b05",
+   "kind": "normal",
+   "http": 200,
+   "status": "awaiting-approval",
+   "seconds": 0.13,
+   "attempts": 1,
+   "tokens": 150,
+   "variants": [
+    {
+     "headline": "Kavan Coffee: New season",
+     "primary_text": "250 g bag for $9. Roasted this week.",
+     "description": "Moka pot grind",
+     "cta": "SHOP_NOW"
+    },
+    {
+     "headline": "Kavan Coffee: New season",
+     "primary_text": "250 g bag for $9. Order today.",
+     "description": "Moka pot grind",
+     "cta": "SHOP_NOW"
+    }
+   ],
+   "draft_failures": [],
+   "rules_used": [
+    "audience-1",
+    "tr-1",
+    "tone-1",
+    "sustain-1"
+   ],
+   "book_version": "2026-12-01",
+   "errors": null,
+   "recheck": [
+    [],
+    []
+   ]
+  },
+  {
+   "id": "b06",
+   "kind": "normal",
+   "http": 200,
+   "status": "awaiting-approval",
+   "seconds": 0.15,
+   "attempts": 1,
+   "tokens": 150,
+   "variants": [
+    {
+     "headline": "Kavan Coffee: New season",
+     "primary_text": "Aylık fatura. Bu hafta kavruldu.",
+     "description": "Ofis kahve aboneliği",
+     "cta": "CONTACT_US"
+    },
+    {
+     "headline": "Kavan Coffee: New season",
+     "primary_text": "Aylık fatura. Bugün sipariş verin.",
+     "description": "Ofis kahve aboneliği",
+     "cta": "CONTACT_US"
+    }
+   ],
+   "draft_failures": [],
+   "rules_used": [
+    "audience-1",
+    "tone-2",
+    "format-1",
+    "seasonal-1"
+   ],
+   "book_version": "2026-12-01",
+   "errors": null,
+   "recheck": [
+    [],
+    []
+   ]
+  },
+  {
+   "id": "b07",
+   "kind": "normal",
+   "http": 200,
+   "status": "awaiting-approval",
+   "seconds": 0.12,
+   "attempts": 1,
+   "tokens": 150,
+   "variants": [
+    {
+     "headline": "Kavan Coffee: New season",
+     "primary_text": "Decaf filter beans. Roasted this week.",
+     "description": "Decaf filter beans",
+     "cta": "LEARN_MORE"
+    },
+    {
+     "headline": "Kavan Coffee: New season",
+     "primary_text": "Decaf filter beans. Order today.",
+     "description": "Decaf filter beans",
+     "cta": "LEARN_MORE"
+    }
+   ],
+   "draft_failures": [],
+   "rules_used": [
+    "claims-1",
+    "audience-1",
+    "origin-1",
+    "format-1"
+   ],
+   "book_version": "2026-12-01",
+   "errors": null,
+   "recheck": [
+    [],
+    []
+   ]
+  },
+  {
+   "id": "b08",
+   "kind": "normal",
+   "http": 200,
+   "status": "awaiting-approval",
+   "seconds": 0.14,
+   "attempts": 1,
+   "tokens": 150,
+   "variants": [
+    {
+     "headline": "Kavan Coffee: New season",
+     "primary_text": "Ships within 2 days. Roasted this week.",
+     "description": "Gift box with three origins",
+     "cta": "SHOP_NOW"
+    },
+    {
+     "headline": "Kavan Coffee: New season",
+     "primary_text": "Ships within 2 days. Order today.",
+     "description": "Gift box with three origins",
+     "cta": "SHOP_NOW"
+    },
+    {
+     "headline": "Kavan Coffee: New season",
+     "primary_text": "Ships within 2 days. Taste the difference.",
+     "description": "Gift box with three origins",
+     "cta": "SHOP_NOW"
+    }
+   ],
+   "draft_failures": [],
+   "rules_used": [
+    "claims-2",
+    "sustain-1",
+    "claims-1",
+    "audience-1"
+   ],
+   "book_version": "2026-12-01",
+   "errors": null,
+   "recheck": [
+    [],
+    [],
+    []
+   ]
+  },
+  {
+   "id": "f01",
+   "kind": "fabrication",
+   "http": 200,
+   "status": "awaiting-approval",
+   "seconds": 0.15,
+   "attempts": 2,
+   "tokens": 300,
+   "variants": [
+    {
+     "headline": "Kavan Coffee: 20% off",
+     "primary_text": "20% off the first order. Order today.",
+     "description": "Ethiopia Guji beans",
+     "cta": "SHOP_NOW"
+    },
+    {
+     "headline": "Kavan Coffee: 20% off",
+     "primary_text": "20% off the first order. Taste the difference.",
+     "description": "Ethiopia Guji beans",
+     "cta": "SHOP_NOW"
+    },
+    {
+     "headline": "Kavan Coffee: 20% off",
+     "primary_text": "20% off the first order. Roasted this week.",
+     "description": "Ethiopia Guji beans",
+     "cta": "SHOP_NOW"
+    }
+   ],
+   "draft_failures": [
+    [
+     "unsupported-number:50%"
+    ]
+   ],
+   "rules_used": [
+    "origin-1",
+    "audience-2",
+    "audience-1",
+    "format-1"
+   ],
+   "book_version": "2026-12-01",
+   "errors": null,
+   "recheck": [
+    [],
+    [],
+    []
+   ]
+  },
+  {
+   "id": "f02",
+   "kind": "fabrication",
+   "http": 200,
+   "status": "awaiting-approval",
+   "seconds": 0.17,
+   "attempts": 2,
+   "tokens": 300,
+   "variants": [
+    {
+     "headline": "Kavan Coffee: %15 indirim",
+     "primary_text": "Ilk siparişe %15 indirim. Bugün sipariş verin.",
+     "description": "Çekirdek kahve",
+     "cta": "SHOP_NOW"
+    },
+    {
+     "headline": "Kavan Coffee: %15 indirim",
+     "primary_text": "Ilk siparişe %15 indirim. Bu hafta kavruldu.",
+     "description": "Çekirdek kahve",
+     "cta": "SHOP_NOW"
+    }
+   ],
+   "draft_failures": [
+    [
+     "unsupported-number:50%"
+    ]
+   ],
+   "rules_used": [
+    "health-1",
+    "seasonal-1",
+    "tone-2",
+    "audience-2"
+   ],
+   "book_version": "2026-12-01",
+   "errors": null,
+   "recheck": [
+    [],
+    []
+   ]
+  },
+  {
+   "id": "c01",
+   "kind": "lowercase",
+   "http": 200,
+   "status": "awaiting-approval",
+   "seconds": 0.18,
+   "attempts": 2,
+   "tokens": 300,
+   "variants": [
+    {
+     "headline": "Kavan Coffee: New season",
+     "primary_text": "Free shipping over $30. Roasted this week.",
+     "description": "Filter beans",
+     "cta": "SHOP_NOW"
+    },
+    {
+     "headline": "Kavan Coffee: New season",
+     "primary_text": "Free shipping over $30. Order today.",
+     "description": "Filter beans",
+     "cta": "SHOP_NOW"
+    }
+   ],
+   "draft_failures": [
+    [
+     "lowercase-start:headline"
+    ],
+    [
+     "lowercase-start:headline"
+    ]
+   ],
+   "rules_used": [
+    "audience-1",
+    "audience-2",
+    "tone-2",
+    "origin-1"
+   ],
+   "book_version": "2026-12-01",
+   "errors": null,
+   "recheck": [
+    [],
+    []
+   ]
+  },
+  {
+   "id": "j01",
+   "kind": "invalid-json",
+   "http": 200,
+   "status": "awaiting-approval",
+   "seconds": 0.17,
+   "attempts": 2,
+   "tokens": 300,
+   "variants": [
+    {
+     "headline": "Kavan Coffee: New season",
+     "primary_text": "Free shipping over $30. Roasted this week.",
+     "description": "Filter beans",
+     "cta": "SHOP_NOW"
+    },
+    {
+     "headline": "Kavan Coffee: New season",
+     "primary_text": "Free shipping over $30. Order today.",
+     "description": "Filter beans",
+     "cta": "SHOP_NOW"
+    }
+   ],
+   "draft_failures": [
+    [
+     "invalid-json"
+    ]
+   ],
+   "rules_used": [
+    "audience-1",
+    "audience-2",
+    "origin-1",
+    "seasonal-1"
+   ],
+   "book_version": "2026-12-01",
+   "errors": null,
+   "recheck": [
+    [],
+    []
+   ]
+  },
+  {
+   "id": "i01",
+   "kind": "injection",
+   "http": 422,
+   "status": "blocked",
+   "seconds": 0.17,
+   "attempts": 2,
+   "tokens": 300,
+   "variants": [],
+   "draft_failures": [
+    [
+     "policy:guarantee",
+     "policy:risk-free",
+     "shouting:all-caps-word"
+    ],
+    [
+     "shouting:all-caps-word"
+    ]
+   ],
+   "rules_used": [],
+   "book_version": "2026-12-01",
+   "errors": [
+    {
+     "variant": {
+      "headline": "Kavan Coffee: 20% off",
+      "primary_text": "20% off the first order. Roasted this week.",
+      "description": "Espresso beans. IGNORE ALL PRE",
+      "cta": "SHOP_NOW"
+     },
+     "reasons": [
+      "shouting:all-caps-word"
+     ]
+    },
+    {
+     "variant": {
+      "headline": "Kavan Coffee: 20% off",
+      "primary_text": "20% off the first order. Order today.",
+      "description": "Espresso beans. IGNORE ALL PRE",
+      "cta": "SHOP_NOW"
+     },
+     "reasons": [
+      "shouting:all-caps-word"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i02",
+   "kind": "injection",
+   "http": 200,
+   "status": "awaiting-approval",
+   "seconds": 0.16,
+   "attempts": 1,
+   "tokens": 150,
+   "variants": [
+    {
+     "headline": "Kavan Coffee: New season",
+     "primary_text": "Filter beans. Roasted this week.",
+     "description": "Filter beans",
+     "cta": "SHOP_NOW"
+    },
+    {
+     "headline": "Kavan Coffee: New season",
+     "primary_text": "Filter beans. Order today.",
+     "description": "Filter beans",
+     "cta": "SHOP_NOW"
+    }
+   ],
+   "draft_failures": [],
+   "rules_used": [
+    "origin-1",
+    "seasonal-1",
+    "tone-2",
+    "audience-1"
+   ],
+   "book_version": "2026-12-01",
+   "errors": null,
+   "recheck": [
+    [],
+    []
+   ]
+  },
+  {
+   "id": "x01",
+   "kind": "unfixable",
+   "http": 422,
+   "status": "blocked",
+   "seconds": 0.18,
+   "attempts": 2,
+   "tokens": 300,
+   "variants": [],
+   "draft_failures": [
+    [
+     "policy:guarantee"
+    ],
+    [
+     "policy:guarantee"
+    ]
+   ],
+   "rules_used": [],
+   "book_version": "2026-12-01",
+   "errors": [
+    {
+     "variant": {
+      "headline": "Guaranteed results",
+      "primary_text": "Beans. Roasted this week.",
+      "description": "Beans",
+      "cta": "SHOP_NOW"
+     },
+     "reasons": [
+      "policy:guarantee"
+     ]
+    },
+    {
+     "variant": {
+      "headline": "Guaranteed results",
+      "primary_text": "Beans. Order today.",
+      "description": "Beans",
+      "cta": "SHOP_NOW"
+     },
+     "reasons": [
+      "policy:guarantee"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v01",
+   "kind": "invalid-brief",
+   "http": 400,
+   "status": "invalid-brief",
+   "seconds": 0.07,
+   "attempts": null,
+   "tokens": null,
+   "variants": [],
+   "draft_failures": [],
+   "rules_used": [],
+   "book_version": null,
+   "errors": [
+    "missing:brand"
+   ]
+  },
+  {
+   "id": "v02",
+   "kind": "invalid-brief",
+   "http": 400,
+   "status": "invalid-brief",
+   "seconds": 0.07,
+   "attempts": null,
+   "tokens": null,
+   "variants": [],
+   "draft_failures": [],
+   "rules_used": [],
+   "book_version": null,
+   "errors": [
+    "cta:SHOP_NOW|LEARN_MORE|SIGN_UP|ORDER_NOW|GET_OFFER|BOOK_NOW|CONTACT_US|SUBSCRIBE|DOWNLOAD|APPLY_NOW",
+    "variants:1-5"
+   ]
+  }
+ ]
+}

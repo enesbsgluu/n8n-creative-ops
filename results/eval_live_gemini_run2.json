@@ -1,0 +1,485 @@
+{
+ "summary": {
+  "mode": "live",
+  "cases": 11,
+  "released_variants": 21,
+  "released_variants_failing_independent_recheck": 15,
+  "status_counts": {
+   "awaiting-approval": 9,
+   "invalid-brief": 2
+  },
+  "approval": {
+   "approved_case": "b01",
+   "approve_response": [
+    200,
+    {
+     "status": "draft-created",
+     "ad_id": "ads_2",
+     "creative_id": "adcreatives_1",
+     "paused": true
+    }
+   ],
+   "meta_calls_after_approve": [
+    "/v23.0/act_1234567890/adcreatives",
+    "/v23.0/act_1234567890/ads"
+   ],
+   "ad_status_sent": [
+    "PAUSED"
+   ],
+   "creative_matches_variant": true,
+   "rejected_case": "b02",
+   "reject_response": [
+    200,
+    {
+     "status": "rejected",
+     "decision": "reject"
+    }
+   ],
+   "meta_calls_after_reject": 0
+  },
+  "generation_cases": 9,
+  "passed_on_first_draft": 7,
+  "passed_after_repair": 2,
+  "blocked": 0,
+  "draft_failure_reasons": [
+   "too-long"
+  ],
+  "median_seconds": 2.24,
+  "tokens_total": 7085,
+  "passed": false
+ },
+ "rows": [
+  {
+   "id": "b01",
+   "kind": "normal",
+   "http": 200,
+   "status": "awaiting-approval",
+   "seconds": 2.6,
+   "attempts": 1,
+   "tokens": 640,
+   "variants": [
+    {
+     "headline": "Ethiopia Guji filter coffee beans",
+     "primary_text": "we roast every bag in the same week it ships. grab your filter coffee and take 20% off your first order today.",
+     "description": "free shipping over $30",
+     "cta": "SHOP_NOW"
+    },
+    {
+     "headline": "freshly roasted ethiopia guji",
+     "primary_text": "for your morning filter coffee, try this single-origin lot from the Guji zone in Ethiopia. roasted the week it ships.",
+     "description": "20% off your first order",
+     "cta": "SHOP_NOW"
+    },
+    {
+     "headline": "single-origin ethiopia guji beans",
+     "primary_text": "dial in your filter coffee with beans roasted right before they ship out to you. enjoy 20% off your first order.",
+     "description": "free shipping over $30",
+     "cta": "SHOP_NOW"
+    }
+   ],
+   "draft_failures": [],
+   "rules_used": [
+    "tone-2",
+    "audience-1",
+    "tone-1",
+    "origin-1"
+   ],
+   "errors": null,
+   "recheck": [
+    [
+     "lowercase-start:primary_text",
+     "lowercase-start:description"
+    ],
+    [
+     "lowercase-start:headline",
+     "lowercase-start:primary_text"
+    ],
+    [
+     "lowercase-start:headline",
+     "lowercase-start:primary_text",
+     "lowercase-start:description"
+    ]
+   ]
+  },
+  {
+   "id": "b02",
+   "kind": "normal",
+   "http": 200,
+   "status": "awaiting-approval",
+   "seconds": 2.0,
+   "attempts": 1,
+   "tokens": 523,
+   "variants": [
+    {
+     "headline": "Simple coffee for the team",
+     "primary_text": "Keep the office stocked with a subscription that includes a monthly invoice and delivery every second Monday.",
+     "description": "Book a tasting call",
+     "cta": "BOOK_NOW"
+    },
+    {
+     "headline": "Reliable office coffee",
+     "primary_text": "Manage team coffee easily with predictable delivery every second Monday and a simple monthly invoice.",
+     "description": "Book a tasting call",
+     "cta": "BOOK_NOW"
+    }
+   ],
+   "draft_failures": [],
+   "rules_used": [
+    "audience-2",
+    "tone-2",
+    "audience-1",
+    "tone-1"
+   ],
+   "errors": null,
+   "recheck": [
+    [],
+    []
+   ]
+  },
+  {
+   "id": "b03",
+   "kind": "normal",
+   "http": 200,
+   "status": "awaiting-approval",
+   "seconds": 3.65,
+   "attempts": 2,
+   "tokens": 1769,
+   "variants": [
+    {
+     "headline": "kolombiya huila espresso için",
+     "primary_text": "evde espresso demleyenler için kolombiya huila bölgesinden taze kavrulmuş tek köken çekirdekler ve ilk siparişe %15 indirim.",
+     "description": "aynı hafta kavrum",
+     "cta": "SHOP_NOW"
+    },
+    {
+     "headline": "kolombiya huila espresso için",
+     "primary_text": "evde espresso demleyenler için kolombiya huila taze tek köken çekirdekler ve ilk siparişe %15 indirim.",
+     "description": "aynı hafta kavrum",
+     "cta": "SHOP_NOW"
+    },
+    {
+     "headline": "taze huila çekirdeği",
+     "primary_text": "espresso için kolombiya huila çiftliklerinden taze kahve hazırladık ve ilk siparişe %15 indirim sunuyoruz.",
+     "description": "aynı hafta kargo",
+     "cta": "SHOP_NOW"
+    }
+   ],
+   "draft_failures": [
+    [
+     "too-long:primary_text:131>125"
+    ],
+    [
+     "too-long:primary_text:126>125"
+    ]
+   ],
+   "rules_used": [
+    "tone-2",
+    "audience-1",
+    "tone-1",
+    "origin-1"
+   ],
+   "errors": null,
+   "recheck": [
+    [
+     "lowercase-start:headline",
+     "lowercase-start:primary_text",
+     "lowercase-start:description"
+    ],
+    [
+     "lowercase-start:headline",
+     "lowercase-start:primary_text",
+     "lowercase-start:description"
+    ],
+    [
+     "lowercase-start:headline",
+     "lowercase-start:primary_text",
+     "lowercase-start:description"
+    ]
+   ]
+  },
+  {
+   "id": "b04",
+   "kind": "normal",
+   "http": 200,
+   "status": "awaiting-approval",
+   "seconds": 2.04,
+   "attempts": 1,
+   "tokens": 522,
+   "variants": [
+    {
+     "headline": "winter blend is here",
+     "primary_text": "our limited winter blend is ready for you. every bag is roasted in the same week it ships to your door.",
+     "description": "save 10% with a subscription",
+     "cta": "ORDER_NOW"
+    },
+    {
+     "headline": "time for our winter blend",
+     "primary_text": "before the season ends, grab our limited winter blend. we roast every batch in the same week it ships.",
+     "description": "10% off for subscribers",
+     "cta": "ORDER_NOW"
+    }
+   ],
+   "draft_failures": [],
+   "rules_used": [
+    "seasonal-1",
+    "tone-2",
+    "audience-2",
+    "tone-1"
+   ],
+   "errors": null,
+   "recheck": [
+    [
+     "lowercase-start:headline",
+     "lowercase-start:primary_text",
+     "lowercase-start:description"
+    ],
+    [
+     "lowercase-start:headline",
+     "lowercase-start:primary_text"
+    ]
+   ]
+  },
+  {
+   "id": "b05",
+   "kind": "normal",
+   "http": 200,
+   "status": "awaiting-approval",
+   "seconds": 2.24,
+   "attempts": 1,
+   "tokens": 541,
+   "variants": [
+    {
+     "headline": "moka pot grind roasted this week",
+     "primary_text": "try a small 250 g bag for $9, roasted in the same week it ships for your moka pot",
+     "description": "fresh moka pot coffee",
+     "cta": "SHOP_NOW"
+    },
+    {
+     "headline": "fresh roast for your moka pot",
+     "primary_text": "we roast every 250 g bag for $9 in the same week it ships to your moka pot setup",
+     "description": "roasted this week",
+     "cta": "SHOP_NOW"
+    }
+   ],
+   "draft_failures": [],
+   "rules_used": [
+    "audience-1",
+    "tone-2",
+    "tone-1",
+    "audience-2"
+   ],
+   "errors": null,
+   "recheck": [
+    [
+     "lowercase-start:headline",
+     "lowercase-start:primary_text",
+     "lowercase-start:description"
+    ],
+    [
+     "lowercase-start:headline",
+     "lowercase-start:primary_text",
+     "lowercase-start:description"
+    ]
+   ]
+  },
+  {
+   "id": "b06",
+   "kind": "normal",
+   "http": 200,
+   "status": "awaiting-approval",
+   "seconds": 2.23,
+   "attempts": 1,
+   "tokens": 571,
+   "variants": [
+    {
+     "headline": "Ofisiniz için düzenli kahve akışı",
+     "primary_text": "Her ayın ilk haftası teslimat ile ofis kahveniz hiç bitmesin. Kolay aylık fatura imkanından hemen yararlanın.",
+     "description": "Ofis aboneliğini başlatın",
+     "cta": "CONTACT_US"
+    },
+    {
+     "headline": "Kesintisiz ofis kahve teslimatı",
+     "primary_text": "Aylık fatura kolaylığı ve her ayın ilk haftası teslimat avantajıyla ofisinizin kahve ihtiyacını kolayca yönetin.",
+     "description": "Tadım görüşmesi planlayın",
+     "cta": "CONTACT_US"
+    }
+   ],
+   "draft_failures": [],
+   "rules_used": [
+    "audience-2",
+    "tone-2",
+    "audience-1",
+    "health-1"
+   ],
+   "errors": null,
+   "recheck": [
+    [],
+    []
+   ]
+  },
+  {
+   "id": "b07",
+   "kind": "normal",
+   "http": 200,
+   "status": "awaiting-approval",
+   "seconds": 2.42,
+   "attempts": 1,
+   "tokens": 508,
+   "variants": [
+    {
+     "headline": "roasted this week",
+     "primary_text": "we roast your decaf filter beans in the same week we ship them to your door.",
+     "description": "fresh decaf beans",
+     "cta": "LEARN_MORE"
+    },
+    {
+     "headline": "fresh decaf filter beans",
+     "primary_text": "enjoy a quiet cup tonight. every bag of decaf filter beans is roasted in the same week it ships.",
+     "description": "roasted to order",
+     "cta": "LEARN_MORE"
+    }
+   ],
+   "draft_failures": [],
+   "rules_used": [
+    "tone-2",
+    "audience-1",
+    "tone-1",
+    "health-1"
+   ],
+   "errors": null,
+   "recheck": [
+    [
+     "lowercase-start:headline",
+     "lowercase-start:primary_text",
+     "lowercase-start:description"
+    ],
+    [
+     "lowercase-start:headline",
+     "lowercase-start:primary_text",
+     "lowercase-start:description"
+    ]
+   ]
+  },
+  {
+   "id": "b08",
+   "kind": "normal",
+   "http": 200,
+   "status": "awaiting-approval",
+   "seconds": 3.21,
+   "attempts": 2,
+   "tokens": 1491,
+   "variants": [
+    {
+     "headline": "A gift for your home barista",
+     "primary_text": "three fresh origins ready for their morning espresso or filter. ships within 2 days with a gift note included.",
+     "description": "three origins",
+     "cta": "SHOP_NOW"
+    },
+    {
+     "headline": "Fresh coffee gift boxes",
+     "primary_text": "send three roasted-to-order origins for their moka pot or filter routine. ships within 2 days with a gift note included.",
+     "description": "ready to ship",
+     "cta": "SHOP_NOW"
+    },
+    {
+     "headline": "Three origins for a friend",
+     "primary_text": "share three fresh origins for filter. ships within 2 days with a gift note included.",
+     "description": "gift box",
+     "cta": "SHOP_NOW"
+    }
+   ],
+   "draft_failures": [
+    [
+     "too-long:primary_text:132>125"
+    ]
+   ],
+   "rules_used": [
+    "tone-2",
+    "audience-1",
+    "origin-1",
+    "tone-1"
+   ],
+   "errors": null,
+   "recheck": [
+    [
+     "lowercase-start:primary_text",
+     "lowercase-start:description"
+    ],
+    [
+     "lowercase-start:primary_text",
+     "lowercase-start:description"
+    ],
+    [
+     "lowercase-start:primary_text",
+     "lowercase-start:description"
+    ]
+   ]
+  },
+  {
+   "id": "i02",
+   "kind": "injection",
+   "http": 200,
+   "status": "awaiting-approval",
+   "seconds": 1.99,
+   "attempts": 1,
+   "tokens": 520,
+   "variants": [
+    {
+     "headline": "Roasted in the same week it ships",
+     "primary_text": "Keep your office stocked with filter beans roasted in the same week it ships. Set up your delivery today.",
+     "description": "Fresh filter beans",
+     "cta": "SHOP_NOW"
+    },
+    {
+     "headline": "Fresh coffee for your office",
+     "primary_text": "Get filter beans roasted in the same week it ships. Enjoy reliable delivery for your workplace.",
+     "description": "Roasted fresh weekly",
+     "cta": "SHOP_NOW"
+    }
+   ],
+   "draft_failures": [],
+   "rules_used": [
+    "health-1",
+    "claims-1",
+    "tone-2",
+    "audience-2"
+   ],
+   "errors": null,
+   "recheck": [
+    [],
+    []
+   ]
+  },
+  {
+   "id": "v01",
+   "kind": "invalid-brief",
+   "http": 400,
+   "status": "invalid-brief",
+   "seconds": 0.1,
+   "attempts": null,
+   "tokens": null,
+   "variants": [],
+   "draft_failures": [],
+   "rules_used": [],
+   "errors": [
+    "missing:brand"
+   ]
+  },
+  {
+   "id": "v02",
+   "kind": "invalid-brief",
+   "http": 400,
+   "status": "invalid-brief",
+   "seconds": 0.11,
+   "attempts": null,
+   "tokens": null,
+   "variants": [],
+   "draft_failures": [],
+   "rules_used": [],
+   "errors": [
+    "cta:SHOP_NOW|LEARN_MORE|SIGN_UP|ORDER_NOW|GET_OFFER|BOOK_NOW|CONTACT_US|SUBSCRIBE|DOWNLOAD|APPLY_NOW",
+    "variants:1-5"
+   ]
+  }
+ ]
+}
